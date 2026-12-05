@@ -6,5 +6,5 @@ compatibility_date = "2026-11-15"
 [[d1_databases]]
 binding = "DB"
 database_name = "shop2ami"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "10340ddc-06bb-4b5f-adf7-3335be97d245"
 migrations_dir = "migrations"
