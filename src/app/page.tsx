@@ -22,7 +22,7 @@ const products:Product[] = [
  {id:16,name:'Compact car care organizer',category:'Automotive',country:'United States',flag:'🇺🇸',price:46,old:59,currency:'USD',seller:'Fieldwork Supply',rating:4.6,reviews:103,image:'photo-1486262715619-67b85e0b08d3',color:'#e3e6e9'}
 ];
 const categories=['All finds','Electronics','Fashion','Home','Beauty','Kitchen','Accessories','Sports','Toys','Automotive'];
-const countries=['Everywhere','India','United States','United Kingdom','Japan','France','Portugal','Denmark'];
+const countries=['Everywhere','India','United States','United Kingdom','Japan','France','Portugal','Denmark','Italy'];
 const img=(id:string,w=700)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 const money=(n:number)=>`$${n.toFixed(2)}`;
 export default function Home(){
