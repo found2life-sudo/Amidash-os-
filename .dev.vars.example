@@ -1,0 +1,2 @@
+# Local secrets are not tracked. Run node scripts/generate-agent-key.mjs for local agent-key files.
+SHOP2AMI_AGENT_KEYS=

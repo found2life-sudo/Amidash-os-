@@ -1,0 +1,10 @@
+.env.local
+.next/
+out/
+node_modules/
+.dev.vars
+.wrangler/
+
+.pnpm-store/
+
+.agent-secret.json

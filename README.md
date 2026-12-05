@@ -4,7 +4,7 @@ A standalone international marketplace project, built separately from Amidash OS
 
 ## Local preview
 
-From `C:\Users\Admin\OneDrive\Desktop\Shop2Ami`:
+From the project directory:
 
 ```powershell
 pnpm install
@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local` and fill only credentials for services you h
 
 - Supabase URL and public anon key: authentication/database client setup.
 - Supabase service role: server-only administrative tasks.
-- Amidash API base URL and scoped token: only after Amidash's owner creates an API key with limited scopes. The inspected Amidash app exposes `/api/keys` and `/api/v1/*`; see `docs/amidash-integration.md`. No connection has been made or tested.
+- AmidashX connection: the companion AmidashX workspace has a server-side Product Factory panel. Its production connection still needs the deployed Shop2Ami URL and a scoped agent token; see `docs/amidash-integration.md`.
 - Exchange-rate provider: optional server-side provider needed before converted amounts can be displayed. Until then, no converted price is shown.
 - Supplier credentials: CJdropshipping, AliExpress and affiliates each require official API/partner approval. No supplier catalog is connected.
 
@@ -45,7 +45,9 @@ The AmidashX Company workspace has a Product Factory integration panel. Configur
 
 ## Cloudflare Pages
 
-The project includes `wrangler.toml` and a static export. After signing Wrangler into the intended Cloudflare account, build and deploy:
+The project includes `wrangler.toml`, a static export, and a GitHub Actions workflow. The workflow builds on pushes to `main`; it deploys only after the Cloudflare repository secrets are configured and the placeholder D1 ID has been replaced. Create the Cloudflare Pages project and D1 database, apply `migrations/0001_agent_api.sql`, bind the database as `DB`, and add `SHOP2AMI_AGENT_KEYS` as a Cloudflare secret. See `docs/DEPLOYMENT.md` for the full sequence.
+
+For a manual deploy after configuring Cloudflare:
 
 ```powershell
 node node_modules/next/dist/bin/next build
@@ -60,4 +62,3 @@ Or connect the repository with build command `pnpm build` and output directory `
 - `database/schema.sql`: Supabase schema starter with approval and audit tables/RLS
 - `docs/amidash-integration.md`: inspected integration surface and safe connection plan
 - `docs/DEPLOYMENT.md`: deployment steps and credentials checklist
-
